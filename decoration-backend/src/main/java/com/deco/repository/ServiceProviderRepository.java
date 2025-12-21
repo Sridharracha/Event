@@ -10,6 +10,7 @@ import java.util.UUID;
 
 public interface ServiceProviderRepository extends JpaRepository<ServiceProvider, UUID> {
     Optional<ServiceProvider> findByPhone(String phone);
+    Optional<ServiceProvider> findByEmail(String email);
 
     // simple search: service type contains and city contains (case-insensitive)
     Page<ServiceProvider> findByServiceTypeIgnoreCaseContainingAndCityIgnoreCaseContaining(

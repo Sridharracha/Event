@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -55,6 +56,7 @@ public class ServiceProviderController {
     // Admin-only: verify a provider (mark verified true/false)
     // Protect this endpoint via your security layer (ROLE_ADMIN)
     @PutMapping("/{id}/verify")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ServiceProviderResponse> verify(
             @PathVariable UUID id,
             @RequestParam("verified") boolean verified

@@ -22,7 +22,7 @@ spring:
 app:
   jwt:
     # read environment variable APP_JWT_SECRET; fallback only for dev
-    secret: ${APP_JWT_SECRET:change_me_in_dev_only}
-    expirationMs: 3600000
+    secret: ${APP_JWT_SECRET:this-is-a-very-long-secret-key-at-least-32-characters}
+    expirationMs: 86400000
 
 

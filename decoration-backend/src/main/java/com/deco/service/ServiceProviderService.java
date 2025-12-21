@@ -28,6 +28,10 @@ public class ServiceProviderService {
         repo.findByPhone(req.getPhone()).ifPresent(sp -> {
             throw new IllegalArgumentException("Phone number already registered");
         });
+        // check email uniqueness
+        repo.findByEmail(req.getEmail()).ifPresent(sp ->{
+            throw new IllegalArgumentException("Email id already registrered");
+        });
 
         ServiceProvider sp = new ServiceProvider();
         sp.setName(req.getName());

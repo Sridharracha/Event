@@ -31,13 +31,17 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String path = request.getRequestURI();
 
-        // ✅ SKIP JWT FILTER FOR PUBLIC ENDPOINTS
-        if (path.startsWith("/api/providers")
-                || path.startsWith("/api/auth")
-                || path.startsWith("/swagger")
-                || path.startsWith("/v3/api-docs")
-                || path.startsWith("/h2-console")) {
-
+        // ✅ SKIP JWT ONLY FOR PUBLIC ENDPOINTS
+        if (
+                path.equals("/api/providers") ||
+                        path.equals("/api/providers/") ||
+                        path.equals("/api/providers/register") ||
+                        path.startsWith("/api/providers/search") ||
+                        path.startsWith("/api/auth") ||
+                        path.startsWith("/swagger") ||
+                        path.startsWith("/v3/api-docs") ||
+                        path.startsWith("/h2-console")
+        ) {
             filterChain.doFilter(request, response);
             return;
         }
