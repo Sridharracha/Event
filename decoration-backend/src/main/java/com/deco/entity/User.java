@@ -21,7 +21,11 @@ public class User {
     @Column(name = "id", columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 
-    private String name;
+    @Column(nullable = false)
+    private String firstName;
+
+    @Column(nullable = false)
+    private String lastName;
 
     @Column(unique = true, nullable = false)
     private String email;
@@ -29,16 +33,17 @@ public class User {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
-    private String phone;
+    @Column(nullable = false, length = 15)
+    private String phoneNumber;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role = Role.CUSTOMER; // default
+    private Role role;
 
     @CreationTimestamp
     @Column(name = "created_at", columnDefinition = "timestamp with time zone",
             nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    public enum Role { CUSTOMER, DECORATOR, ADMIN }
+    public enum Role { CUSTOMER, PROVIDER, ADMIN }
 }
